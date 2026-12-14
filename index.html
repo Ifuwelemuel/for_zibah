@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little question for Seren</title>
+<meta name="claude:search" content="A playful one-screen invitation: a pink sealed envelope that opens when tapped to reveal a handwritten note asking whether Seren is free to go out this weekend. The No button dodges a few times before accepting a rain check, and Yes sets off a burst of hearts, then lets her pick a day and copy her answer. Like a digital love note or date invitation card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe1e8,#22081a);--ink:light-dark(#3b0a22,#ffe6ee);--soft:light-dark(#8a4a63,#e7a9bd);--acc:#e0245e;--card:light-dark(#fff,#341228);--env:#f7b8c8;--env2:#e68aa3;--env3:#fbcfda}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#bg i{position:absolute;bottom:-40px;width:22px;height:22px;opacity:.22;animation:up linear infinite}
+#bg svg{width:100%;height:100%;fill:var(--acc)}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+</style>
+<div id="bg" aria-hidden="true"></div>
+
+<style>
+#s1{display:grid;justify-items:center;gap:22px;padding:24px;transition:opacity .5s}
+#env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;border:0;background:none;padding:0;perspective:900px;animation:wig 2.6s ease-in-out infinite}
+#env span{position:absolute;display:block}
+.back{inset:0;background:var(--env2);border-radius:12px;box-shadow:0 18px 40px -18px #7a1236}
+.paper{left:8%;right:8%;top:8%;height:84%;background:#fff;border-radius:6px;transition:transform .8s .45s cubic-bezier(.3,1.4,.5,1);padding:12% 10%}
+.paper b{display:block;height:7px;border-radius:4px;background:#f3d3dc;margin-bottom:9px}
+.front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:12px;z-index:2}
+.flap{left:0;right:0;top:0;height:58%;background:var(--env3);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s,z-index 0s .3s;z-index:3;border-radius:12px 12px 0 0}
+.seal{left:50%;top:56%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#b0123f;display:grid!important;place-items:center;z-index:4;box-shadow:inset 0 -3px 0 #8c0d31,0 3px 8px #0003;transition:opacity .3s,transform .3s}
+.seal svg{width:24px;fill:#ffc2d2}
+.to{left:0;right:0;bottom:9%;text-align:center;font:700 30px Caveat,cursive;color:#7a1236;z-index:3}
+#env.open{animation:none}
+#env.open .flap{transform:rotateX(180deg);z-index:0}
+#env.open .seal{opacity:0;transform:scale(.4)}
+#env.open .paper{transform:translateY(-58%)}
+.hint{margin:0;color:var(--soft);font-size:15px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}85%{transform:rotate(-2deg)}90%{transform:rotate(0)}}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+<div id="s1">
+  <button id="env" aria-label="Open the envelope">
+    <span class="back"></span>
+    <span class="paper"><b></b><b style="width:80%"></b><b style="width:60%"></b></span>
+    <span class="front"></span>
+    <span class="flap"></span>
+    <span class="seal"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
+    <span class="to">For Seren</span>
+  </button>
+  <p class="hint">Tap to open</p>
+</div>
+
+<style>
+#card{position:fixed;inset:0;display:grid;place-items:center;padding:20px;pointer-events:none}
+#card[hidden]{display:none}
+.note{position:relative;width:min(440px,100%);background:var(--card);border-radius:18px;padding:34px 28px 28px;box-shadow:0 30px 60px -25px #7a1236aa;text-align:center;pointer-events:auto;animation:pop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(40px) scale(.85)}}
+.v{animation:fade .45s both}
+.v[hidden]{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.hi{font:700 34px/1 Caveat,cursive;color:var(--acc);margin:0 0 10px}
+.msg{margin:0 0 6px;color:var(--soft)}
+h1,h2{font:700 clamp(36px,10vw,48px)/1.05 Caveat,cursive;margin:8px 0 24px}
+h2{font-size:clamp(32px,9vw,42px);margin-bottom:18px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;min-height:56px}
+.btn{min-height:50px;padding:0 30px;border-radius:999px;border:0;font-weight:600;font-size:17px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+#yes,.pick{background:var(--acc);color:#fff;box-shadow:0 6px 0 #a3123f}
+#yes:active,.pick:active{box-shadow:0 2px 0 #a3123f;translate:0 4px}
+#no{background:transparent;color:var(--ink);border:2px solid currentColor;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.pick{background:var(--card);color:var(--acc);border:2px solid var(--acc);box-shadow:none}
+.pick:hover{background:var(--acc);color:#fff}
+.sig{font:700 28px Caveat,cursive;margin:22px 0 0;color:var(--soft)}
+.ans{background:light-dark(#ffe9ef,#4a1a35);border-radius:12px;padding:14px;font-size:18px;margin:6px 0 16px;user-select:all}
+.tip{font-size:14px;color:var(--soft);margin:12px 0 0;min-height:1.4em}
+</style>
+<div id="card" hidden>
+  <div class="note">
+    <div class="v" id="vq">
+      <p class="hi">Hey Seren,</p>
+      <p class="msg">I was thinking about you (as usual) and I've got a small question…</p>
+      <h1>Are you free to go out this weekend?</h1>
+      <div class="row"><button class="btn" id="yes">Yes</button><button class="btn" id="no">No</button></div>
+      <p class="sig">— Lemuel</p>
+    </div>
+    <div class="v" id="vday" hidden>
+      <p class="hi">Yay!</p>
+      <h2>Which day works best for you?</h2>
+      <div class="row">
+        <button class="btn pick" data-d="Saturday">Saturday</button>
+        <button class="btn pick" data-d="Sunday">Sunday</button>
+        <button class="btn pick" data-d="either day">Either works</button>
+      </div>
+    </div>
+    <div class="v" id="vdone" hidden>
+      <p class="hi">It's a date.</p>
+      <h2 id="dtxt">See you Saturday</h2>
+      <p class="msg">I'll sort the plans. You just bring yourself.</p>
+      <p class="msg" style="margin-top:16px">Send me your answer:</p>
+      <div class="ans" id="ans"></div>
+      <button class="btn pick" id="copy">Copy my answer</button>
+      <p class="tip" id="tip"></p>
+    </div>
+    <div class="v" id="vrain" hidden>
+      <p class="hi">That's okay</p>
+      <h2>Rain check, then. I'll ask again soon.</h2>
+      <p class="msg">Send me a quick reply so I know:</p>
+      <div class="ans" id="ans2">Not this weekend, but ask me again soon</div>
+      <button class="btn pick" id="copy2">Copy my answer</button>
+      <p class="tip" id="tip2"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.2 1.8-2 3.3-3.2 5.4-3.2 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const bg=document.getElementById('bg');
+bg.innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+3)%100}%;animation-duration:${9+(i*37)%9}s;animation-delay:-${(i*53)%12}s;transform:scale(${.6+(i%4)*.25})">${heart}</i>`).join('');
+
+const env=document.getElementById('env'),s1=document.getElementById('s1'),card=document.getElementById('card');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const show=id=>{for(const v of document.querySelectorAll('.v'))v.hidden=v.id!==id};
+
+env.addEventListener('click',()=>{
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  setTimeout(()=>{s1.style.opacity=0;card.hidden=false;$('yes').focus()},calm?50:1400);
+  setTimeout(()=>{s1.style.display='none'},calm?60:1900);
+});
+
+const burst=()=>{
+  if(calm)return;
+  const r=$('yes').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const cols=['#e0245e','#ff7aa2','#ffb3c7','#b0123f','#ffd166'];
+  for(let i=0;i<42;i++){
+    const h=document.createElement('div');
+    const s=10+Math.random()*18;
+    h.style.cssText=`position:fixed;left:${cx}px;top:${cy}px;width:${s}px;height:${s}px;pointer-events:none;z-index:9`;
+    h.innerHTML=heart.replace('<svg','<svg style="width:100%;height:100%;fill:'+cols[i%cols.length]+'"');
+    document.body.appendChild(h);
+    const a=Math.random()*Math.PI*2,d=90+Math.random()*220;
+    const dx=Math.cos(a)*d,dy=Math.sin(a)*d-120;
+    h.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(1) rotate(${(Math.random()-.5)*90}deg)`,opacity:1,offset:.55},{transform:`translate(calc(-50% + ${dx*1.1}px),calc(-50% + ${dy+260}px)) scale(.8)`,opacity:0}],{duration:1600+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>h.remove();
+  }
+};
+
+$('yes').addEventListener('click',()=>{burst();setTimeout(()=>show('vday'),calm?0:700)});
+
+const lines=['Are you sure?','Think again…','Pretty please?'];
+let n=0;
+$('no').addEventListener('click',()=>{
+  const no=$('no'),yes=$('yes');
+  if(n>=lines.length){show('vrain');return}
+  no.textContent=lines[n];n++;
+  const x=(Math.random()-.5)*150,y=(Math.random()<.5?-1:1)*(30+Math.random()*50);
+  no.style.transform=calm?'':`translate(${x}px,${y}px) rotate(${(Math.random()-.5)*14}deg)`;
+  yes.style.transform=`scale(${1+n*.14})`;
+  if(n===lines.length)no.textContent='Okay, really no';
+});
+
+for(const b of document.querySelectorAll('.pick[data-d]'))b.addEventListener('click',()=>{
+  const d=b.dataset.d;
+  $('dtxt').textContent=d==='either day'?'Either day works':'See you '+d;
+  $('ans').textContent=d==='either day'?"Yes! I'm free this weekend, either day works":"Yes! I'm free on "+d;
+  show('vdone');
+});
+
+const copy=(btn,src,tip)=>$(btn).addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($(src).textContent+' ♥');$(tip).textContent='Copied. Now paste it to Lemuel.'}
+  catch(e){$(tip).textContent='Press and hold the text above to copy it, then send it to Lemuel.'}
+});
+copy('copy','ans','tip');copy('copy2','ans2','tip2');
+}
+</script>
+</body>
+</html>
